@@ -53,7 +53,7 @@ mount $EFIPART /mnt/boot
 #echo "Server = https://mirror.xeonbd.com/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
 
 ### --- BASE INSTALL
-pacstrap -K /mnt base base-devel linux linux-firmware linux-headers efibootmgr vim grub networkmanager cosmic firefox chromium gimp libreoffice-fresh bluez bluez-utils noto-fonts git vim ffmpeg vlc mpv extension-manager kitty mesa vulkan-intel intel-media-driver power-profiles-daemon sof-firmware htop
+pacstrap -K /mnt base base-devel linux linux-firmware linux-headers efibootmgr vim grub networkmanager cosmic cosmic-greeter firefox chromium gimp libreoffice-fresh bluez bluez-utils noto-fonts git vim ffmpeg vlc mpv extension-manager mesa vulkan-intel intel-media-driver power-profiles-daemon sof-firmware htop
 
 
 genfstab -U /mnt >> /mnt/etc/fstab
@@ -87,20 +87,8 @@ grub-mkconfig -o /boot/grub/grub.cfg
 systemctl enable NetworkManager
 systemctl enable power-profiles-daemon
 systemctl enable bluetooth
+systemctl enable cosmic-greeter
 
-
-
-
-### --- COPY COSMIC CONFIG TO USER HOME (after chroot) ---
-su $USERNAME
-mkdir -p /home/$USERNAME/.config/kitty/
-echo "font_size 15" >> /home/$USERNAME/.config/kitty/kitty.conf
-echo "background_opacity 0.37" >> /home/$USERNAME/.config/kitty/kitty.conf
-echo "hide_window_decorations titlebar-only" >> /home/$USERNAME/.config/kitty/kitty.conf
-echo "remember_window_size no" >> /home/$USERNAME/.config/kitty/kitty.conf
-echo "initial_window_height 21c" >> /home/$USERNAME/.config/kitty/kitty.conf
-echo "initial_window_width 91c" >> /home/$USERNAME/.config/kitty/kitty.conf
-chown -R $USERNAME:$USERNAME /home/$USERNAME/
 
 
 EOF
