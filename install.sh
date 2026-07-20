@@ -53,7 +53,7 @@ mount $EFIPART /mnt/boot
 #echo "Server = https://mirror.xeonbd.com/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
 
 ### --- BASE INSTALL
-pacstrap -K /mnt base base-devel linux linux-firmware linux-headers efibootmgr vim grub networkmanager cosmic cosmic-greeter firefox chromium gimp libreoffice-fresh bluez bluez-utils noto-fonts git vim ffmpeg vlc mpv extension-manager mesa vulkan-intel intel-media-driver power-profiles-daemon sof-firmware htop
+pacstrap -K /mnt base base-devel linux linux-firmware linux-headers efibootmgr vim grub networkmanager cosmic cosmic-greeter fcitx5 fcitx5-configtool fcitx5-qt fcitx5-m17n m17n-db firefox chromium gimp libreoffice-fresh bluez bluez-utils noto-fonts git vim ffmpeg vlc mpv extension-manager mesa vulkan-intel intel-media-driver power-profiles-daemon sof-firmware htop
 
 
 genfstab -U /mnt >> /mnt/etc/fstab
