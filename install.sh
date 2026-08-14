@@ -89,11 +89,18 @@ systemctl enable power-profiles-daemon
 systemctl enable bluetooth
 systemctl enable cosmic-greeter
 
+sudo -u $USERNAME bash << 'EOF2'
+cd /home/$USERNAME
 git clone https://github.com/raihandotim/cosmic
 cd cosmic
 tar -xf dots.tar
 cd dotfiles
-cp -r .local .profile .config $HOME/
+cp -r .local .config /home/$USERNAME
+cp .profile /home/$USERNAME
+cd /home/$USERNAME
+rm -rf cosmic
+echo "Dots files are set!!!"
+EOF2
 
 
 
@@ -102,3 +109,4 @@ umount -R /mnt
 
 echo "✅ Installation complete."
 echo "You may reboot now."
+reboot
