@@ -89,6 +89,12 @@ systemctl enable power-profiles-daemon
 systemctl enable bluetooth
 systemctl enable cosmic-greeter
 
+git clone https://github.com/raihandotim/cosmic
+cd cosmic
+tar -xf dots.tar
+cd dotfiles
+cp -r .local .profile .config $HOME/
+
 
 
 EOF
