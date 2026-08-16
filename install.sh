@@ -99,11 +99,10 @@ cp -r .local .config /home/$USERNAME
 cp .profile /home/$USERNAME
 cd /home/$USERNAME
 rm -rf cosmic
-pacman -R cosmic-player
 echo "Dots files are set!!!"
 EOF2
 
-
+pacman -R cosmic-player --noconfirm
 
 EOF
 umount -R /mnt
